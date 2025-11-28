@@ -1,0 +1,42 @@
+version: "3.8"
+services:
+  temp:
+    build:
+      context: ./javatemp
+    container_name: temp_service
+    environment:
+      - PORT=8080
+      - SENSOR=Temp
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+    networks:
+      - rede_teste
+
+  umidade:
+    build:
+      context: ./javaumidade
+    container_name: umidade_service
+    environment:
+      - PORT=8080
+      - SENSOR=Umidade
+    ports:
+      - "8082:8080"
+    restart: unless-stopped
+    networks:
+      - rede_teste
+
+  cliente:
+    build: ./cliente
+    depends_on:
+      - temp
+      - umidade
+    ports:
+      - "8085:8085"
+    restart: unless-stopped
+    networks:
+      - rede_teste
+
+networks:
+  rede_teste:
+    driver: bridge
