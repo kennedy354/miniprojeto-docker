@@ -1,9 +1,10 @@
 # README
 
-### Este código ainda não está completamente funcional. Alguns componentes permanecem em desenvolvimento e exigem atenção antes que a solução possa ser utilizada de forma plena.
+### Este código foi baseado no exemplo do professor https://github.com/makleystonifce.
+Original - https://github.com/makleystonifce/SDIS/tree/main/Docker/exemplo-miniprojeto-dados-climaticos
 
-##### Principais pontos pendentes:
+##### Adições:
 
-* Implementação do cliente com suporte a multithreading. Use o openjdk para o cliente.
+* Implementação do cliente com suporte a multithreading e servidor HTTP simples em Java.
 
-* Correção do funcionamento dos servidores, que atualmente não respondem adequadamente a serviços acessados por requisições. Apenas está funcionando por prints no terminal.
+* Containers Temp e Umidade agora tem servidores HTTP simples em Java.
